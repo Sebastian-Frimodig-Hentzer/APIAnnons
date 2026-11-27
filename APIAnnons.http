@@ -1,4 +1,22 @@
 @baseUrl = http://localhost:5080
 
-### List ads. Expected to return 404 until AdsController is implemented.
+### List ads
 GET {{baseUrl}}/Ads
+
+### Create an ad
+POST {{baseUrl}}/Ads
+Content-Type: application/json
+
+{
+  "title": "Bicycle",
+  "description": "Used city bicycle",
+  "price": 750.00
+}
+
+> {% client.global.set("adId", response.body.id); %}
+
+### Get the ad created above
+GET {{baseUrl}}/Ads/{{adId}}
+
+### Get a missing ad
+GET {{baseUrl}}/Ads/0
