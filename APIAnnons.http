@@ -1,0 +1,4 @@
+@baseUrl = http://localhost:5080
+
+### List ads. Expected to return 404 until AdsController is implemented.
+GET {{baseUrl}}/Ads
