@@ -43,5 +43,25 @@ public class AdsController(AdsDbContext db) : ControllerBase
         return CreatedAtAction(nameof(GetById), new { id = ad.Id }, ad);
     }
 
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(int id, AdRequest request)
+    {
+        var updated = await db.Ads.Where(ad => ad.Id == id)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(ad => ad.Title, request.Title)
+                .SetProperty(ad => ad.Description, request.Description)
+                .SetProperty(ad => ad.Price, request.Price));
+
+        return updated == 0 ? NotFound() : NoContent();
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var deleted = await db.Ads.Where(ad => ad.Id == id).ExecuteDeleteAsync();
+
+        return deleted == 0 ? NotFound() : NoContent();
+    }
+
     public record AdRequest(string Title, string Description, decimal Price);
 }

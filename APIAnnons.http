@@ -20,3 +20,22 @@ GET {{baseUrl}}/Ads/{{adId}}
 
 ### Get a missing ad
 GET {{baseUrl}}/Ads/0
+
+### Replace all fields on the created ad
+PUT {{baseUrl}}/Ads/{{adId}}
+Content-Type: application/json
+
+{
+  "title": "Mountain bike",
+  "description": "Recently serviced",
+  "price": 950.00
+}
+
+### Get the updated ad
+GET {{baseUrl}}/Ads/{{adId}}
+
+### Delete the ad
+DELETE {{baseUrl}}/Ads/{{adId}}
+
+### Confirm the ad was deleted
+GET {{baseUrl}}/Ads/{{adId}}
